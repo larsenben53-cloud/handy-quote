@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handy Quote terms</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131312);--ink:light-dark(#1b1b19,#f0efe9);--mut:light-dark(#5b5b55,#a8a79f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:22px;margin:32px 0 6px}
+p,li{color:var(--mut)}
+a{color:inherit}
+</style></head><body><main>
+<p><a href="/">Handy Quote</a></p>
+<h1>Terms, privacy and refunds</h1>
+<p>Last updated December 2026.</p>
+
+<h2>What you're buying</h2>
+<p>A one-time payment of US$1 unlocks Handy Quote for one account: saving, copying, printing and downloading quotes. There is no subscription and no recurring charge. We may add optional paid features later; anything you already have stays included.</p>
+
+<h2>Refunds</h2>
+<p>If Handy Quote isn't right for you, contact us within 30 days of paying and we'll refund your payment in full.</p>
+
+<h2>Your data</h2>
+<ul>
+<li>We store your email address, your business details and the quotes you save, so you can use them from any device.</li>
+<li>Your quotes are private to your account. We don't sell your data or show you ads.</li>
+<li>Payments are handled by Stripe. We never see or store your card number.</li>
+<li>To have your account and quotes deleted, contact us and we'll remove them.</li>
+</ul>
+
+<h2>Fair use</h2>
+<p>You're responsible for the prices and content of the quotes you send. The service is provided as it is, and we can't guarantee it will be available at all times. Don't use it for anything unlawful.</p>
+
+<h2>Contact</h2>
+<p id="contact">Use the contact email shown at the bottom of the home page.</p>
+</main>
+<script>
+{fetch('/api/config').then(r=>r.json()).then(c=>{if(c&&c.contactEmail)document.getElementById('contact').textContent='Email '+c.contactEmail+' with any question, refund or deletion request.'}).catch(()=>{});}
+</script>
+</body></html>

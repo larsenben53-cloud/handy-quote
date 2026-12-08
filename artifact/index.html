@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handy Quote</title>
+<meta name="claude:search" content="A job quote builder for small trades businesses such as handymen, painters, cleaners and landscapers. You add line items, tax and a deposit, watch a printed-style quote sheet update beside the form, then copy or download it and track each quote as sent, accepted or declined. It looks like a tear-off contractor quote pad on a safety-yellow field. Also known as an estimate maker or invoice-style quote generator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style id="mainss">
+/* VOICE everyday work tool for tradespeople: plain, sturdy, quick
+   IDEA the tear-off carbon quote pad a contractor hands to a customer
+   PICTURE the live quote sheet on a safety-yellow field, updating as you type
+   COLOUR white ground, charcoal ink, safety yellow field, work-orange accent for totals and actions
+   TYPE Archivo 800 display + Archivo text
+   LAYOUT laptop: form left, yellow field with the sheet right (sticky); phone: form, then sheet, slim sticky total bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131312);--ink:light-dark(#1b1b19,#f0efe9);--mut:light-dark(#5b5b55,#a8a79f);--line:light-dark(#d9d9d2,#33332f);--panel:light-dark(#f4f4f0,#1c1c1a);--yel:light-dark(#ffcd29,#2b2408);--acc:light-dark(#d9480f,#ff7a45);--accink:light-dark(#ffffff,#1a0d05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4vw,44px);text-wrap:balance}
+h2{font-size:22px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px max(4vw,16px);border-bottom:2px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.mark{width:34px;height:34px;background:#ffcd29;color:#1b1b19;display:grid;place-items:center;border:2px solid #1b1b19;font-size:14px;transform:rotate(-4deg)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;padding:10px 14px;border-radius:6px;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:var(--panel)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.work{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.work{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr)}}
+.form{padding:28px max(4vw,16px) 40px}
+.yard{background:var(--yel);padding:28px max(4vw,16px) 48px}
+@media(min-width:900px){.sticky{position:sticky;top:16px}}
+.lede{color:var(--mut);margin:8px 0 22px;max-width:60ch}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font-weight:800;font-size:18px;margin-bottom:10px;padding:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:500;color:var(--mut)}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:16px Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:10px 11px;min-height:44px}
+textarea{min-height:76px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--mut)}
+.items{display:grid;gap:8px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 3.6em 4em 5.2em 5.6em 34px;gap:6px;align-items:end}
+.it input{margin:0}
+.it .lt{text-align:right;font-weight:700;white-space:nowrap;padding-bottom:11px;font-variant-numeric:tabular-nums}
+.ih{font-size:13px;color:var(--mut);font-weight:500}
+.ih span:nth-child(5){text-align:right}
+@media(max-width:600px){.ih{display:none}.it{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) 44px;padding:10px;border:1.5px solid var(--line);border-radius:8px}.it .d{grid-column:1/-1}.it .lt{grid-column:1/-2;text-align:left;padding:0}.it .x{grid-row:3;grid-column:4}}
+button{font:700 15px Archivo,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:6px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}
+button:active{transform:translateY(1px)}
+button.go{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+button.go:hover{filter:brightness(1.08)}
+button.x{border:0;padding:0;width:34px;font-size:22px;color:var(--mut);background:transparent}
+button.chip{border-width:1.5px;border-color:var(--line);font-weight:500;padding:8px 12px;border-radius:999px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.presets{margin-top:12px}
+.presets small,.note{color:var(--mut);font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.banner{background:var(--panel);border-left:4px solid var(--acc);padding:12px 14px;margin:0 0 20px;font-size:15px}
+.banner a{color:var(--acc);font-weight:700}
+/* the sheet: always paper, whatever the theme */
+.sheet{background:#fff;color:#1b1b19;max-width:620px;margin:0 auto;padding:30px clamp(18px,4vw,40px) 26px;box-shadow:0 1px 0 #0002,8px 10px 0 #1b1b1922;position:relative;font:15px/1.45 Archivo,system-ui,sans-serif}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:radial-gradient(circle at 6px 8px,transparent 5px,#fff 5.5px) 0 0/12px 8px repeat-x}
+.sh-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-bottom:3px solid #1b1b19;padding-bottom:14px}
+.sh-biz{font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.1}
+.sh-sub{color:#55554f;font-size:13px}
+.sh-q{text-align:right}
+.sh-q b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.sh-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0;font-size:14px}
+.sh-meta h4{margin:0 0 2px;font-size:12px;color:#6a6a63;font-weight:500}
+.sh-job{font-weight:700;margin:0 0 8px}
+.sh-t{width:100%;border-collapse:collapse;font-size:14px}
+.sh-t th{text-align:left;font-weight:500;color:#6a6a63;font-size:12px;border-bottom:1.5px solid #1b1b19;padding:6px 4px}
+.sh-t td{padding:8px 4px;border-bottom:1px solid #e2e2dc;vertical-align:top}
+.sh-t .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sh-sum{margin-left:auto;width:min(100%,270px);margin-top:12px;font-size:14px}
+.sh-sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.sh-sum .tot{border-top:3px solid #1b1b19;margin-top:6px;padding-top:8px;font-weight:800;font-size:20px}
+.sh-sum .dep{background:#ffcd29;padding:6px 8px;margin-top:6px;font-weight:700}
+.sh-notes{margin-top:18px;font-size:13px;color:#3f3f3a;white-space:pre-wrap}
+.sh-sign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:26px;font-size:12px;color:#6a6a63}
+.sh-sign div{border-top:1px solid #1b1b19;padding-top:4px}
+.sh-foot{margin-top:22px;text-align:center;font-size:12px;color:#6a6a63;border-top:1px dashed #c9c9c1;padding-top:10px}
+.sh-foot b{color:#1b1b19}
+.stamp{position:absolute;right:26px;top:88px;transform:rotate(-12deg);border:3px solid;padding:2px 10px;font-weight:800;font-size:18px;border-radius:4px;opacity:.85}
+.stamp.Accepted{color:#1f7a3a}.stamp.Declined{color:#b3261e}.stamp.Sent{color:#1d4fd8}
+.sample{display:inline-block;font-size:13px;color:var(--mut);margin-top:12px}
+.yard .sample{color:light-dark(#3d3300,#d9cfa3)}
+/* total bar on narrow screens */
+.tbar{display:none}
+@media(max-width:899px){.tbar{display:flex;position:sticky;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:8px max(4vw,16px)}.tbar b{font-size:20px;white-space:nowrap}.tbar button{background:#ffcd29;color:#1b1b19;border-color:#ffcd29}}
+/* quotes list */
+.band{padding:28px max(4vw,16px) 48px;max-width:1240px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0;margin:20px 0 26px;border:2px solid var(--ink)}
+.stat{padding:16px 18px;border-right:2px solid var(--ink)}
+.stat:last-child{border-right:0}
+.stat:first-child{background:var(--yel)}
+.stat b{display:block;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.stat span{font-size:14px;color:var(--mut)}
+@media(max-width:600px){.stat{border-right:0;border-bottom:2px solid var(--ink)}.stat:last-child{border-bottom:0}}
+table.list{width:100%;border-collapse:collapse}
+.list th{text-align:left;font-size:13px;color:var(--mut);font-weight:500;border-bottom:2px solid var(--ink);padding:8px 6px}
+.list td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.list .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.list select{margin:0;min-width:8.5em}
+.list button{padding:8px 12px;font-size:14px}
+.tag{font-size:12px;background:var(--panel);border:1px solid var(--line);padding:1px 7px;border-radius:999px;margin-left:6px;color:var(--mut)}
+.empty{padding:28px;border:2px dashed var(--line);text-align:center;color:var(--mut)}
+.narrow{max-width:640px}
+.toast{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left;flex:none}}
+</style>
+<script type="text/plain" id="sheetcss">body{margin:0;background:#eee;padding:24px 12px;font-family:Archivo,Arial,sans-serif}@media print{body{background:#fff;padding:0}.sheet{box-shadow:none!important}}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="top">
+  <div class="brand"><span class="mark">HQ</span>Handy Quote</div>
+  <nav aria-label="Sections">
+    <a href="#quote" id="nav-quote">New quote</a>
+    <a href="#quotes" id="nav-quotes">My quotes</a>
+    <a href="#business" id="nav-business">Business details</a>
+  </nav>
+</header>
+
+<main>
+<section class="view" id="v-quote">
+  <div class="work">
+    <div class="form">
+      <h1 id="qtitle">Quote for a customer</h1>
+      <p class="lede">Fill in the job. The quote sheet updates as you type. Copy it into a text or email, or download it to print.</p>
+      <div class="banner" id="bizbanner" hidden>The sheet is showing sample business details. <a href="#business">Add your own</a> before you send a quote.</div>
+      <fieldset>
+        <legend>Customer</legend>
+        <div class="g2">
+          <label>Name<input id="cust" autocomplete="off"></label>
+          <label>Phone or email<input id="cphone" autocomplete="off"></label>
+          <label style="grid-column:1/-1">Job address<input id="caddr" autocomplete="off"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Job</legend>
+        <div class="g2">
+          <label style="grid-column:1/-1">What's the job?<input id="job" autocomplete="off"></label>
+          <label>Quote date<input id="qdate" type="date"></label>
+          <label>Valid for (days)<input id="valid" type="number" min="1" inputmode="numeric"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Line items</legend>
+        <div class="it ih" aria-hidden="true"><span>Description</span><span>Qty</span><span>Unit</span><span>Price</span><span>Total</span><span></span></div>
+        <div class="items" id="items"></div>
+        <div class="row" style="margin-top:10px"><button type="button" id="additem">+ Add item</button></div>
+        <div class="presets">
+          <div class="row" id="presets"></div>
+          <small>Quick-add items for your trade. The prices are examples: change them to your own.</small>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Notes for the customer</legend>
+        <textarea id="notes"></textarea>
+      </fieldset>
+      <div class="actions">
+        <button class="go" type="button" id="save">Save quote</button>
+        <button type="button" id="copy">Copy as text</button>
+        <button type="button" id="dl" hidden>Download</button>
+        <button type="button" id="newq">Start a new quote</button>
+      </div>
+      <p class="note" id="storenote">Connecting to storage…</p>
+    </div>
+    <div class="yard" id="yard">
+      <div class="sticky">
+        <div id="sheet"></div>
+        <div style="text-align:center"><span class="sample" id="samplenote">Sample quote. Change any field to make it yours.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tbar"><span>Total <b id="tbtotal"></b></span><button type="button" id="seesheet">See quote</button></div>
+</section>
+
+<section class="view" id="v-quotes">
+  <div class="band">
+    <h1>My quotes</h1>
+    <div class="stats" id="stats"></div>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section class="view" id="v-business">
+  <div class="band narrow">
+    <h1>Business details</h1>
+    <p class="lede">These go at the top of every quote.</p>
+    <form id="bizform">
+      <fieldset>
+        <div class="g2">
+          <label style="grid-column:1/-1">Business name<input id="b-biz" required></label>
+          <label>Trade<select id="b-trade"></select></label>
+          <label>Your name<input id="b-owner"></label>
+          <label>Phone<input id="b-phone" inputmode="tel"></label>
+          <label>Email<input id="b-email" type="email"></label>
+          <label style="grid-column:1/-1">Address or service area<input id="b-addr"></label>
+          <label>Currency symbol<input id="b-cur" maxlength="3"></label>
+          <label>Sales tax %<input id="b-tax" type="number" min="0" step="0.01" inputmode="decimal"></label>
+          <label>Deposit to start %<input id="b-dep" type="number" min="0" max="100" step="1" inputmode="numeric"></label>
+          <label>Licence or registration no.<input id="b-lic"></label>
+          <label style="grid-column:1/-1">Standard terms<textarea id="b-terms"></textarea></label>
+        </div>
+      </fieldset>
+      <div class="actions"><button class="go" type="submit">Save details</button></div>
+    </form>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const t=new Date();return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`};
+const parseD=s=>{const [y,m,d]=String(s||today()).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const fmtD=d=>d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const uid8=()=>Math.random().toString(36).slice(2,10);
+
+const TRADES={
+  Handyman:[["Labour",1,"hr",65],["Call-out fee",1,"job",45],["Drywall patch, up to 1 sq ft",1,"ea",85],["Materials, at cost",1,"lot",0]],
+  Painter:[["Interior walls, 2 coats",1,"sq ft",2.5],["Ceiling, 2 coats",1,"sq ft",1.8],["Trim and doors",1,"ea",45],["Paint and supplies",1,"lot",0]],
+  Landscaper:[["Lawn mowing and edging",1,"visit",55],["Hedge trimming",1,"hr",60],["Mulch, supplied and spread",1,"cu yd",95],["Green waste removal",1,"load",80]],
+  Cleaner:[["Standard clean",1,"hr",40],["Deep clean, kitchen",1,"job",150],["Inside oven",1,"ea",45],["Window cleaning",1,"window",8]],
+  Plumber:[["Labour",1,"hr",110],["Call-out fee",1,"job",89],["Replace faucet, fixture supplied",1,"job",180],["Parts, at cost",1,"lot",0]],
+  Electrician:[["Labour",1,"hr",100],["Call-out fee",1,"job",95],["Install light fixture",1,"ea",120],["Add outlet",1,"ea",165]],
+  Other:[["Labour",1,"hr",50],["Materials",1,"lot",0]]
+};
+const SAMPLE_P={biz:"Ridgeline Home Repairs",trade:"Handyman",owner:"Sam Ortega",phone:"(555) 014-2290",email:"sam@ridgeline.example",addr:"Serving Maple County",cur:"$",tax:6,dep:25,lic:"",terms:"Price includes labour and listed materials. Any extra work is quoted before it starts. Balance due when the job is done."};
+const t0=today();
+const SAMPLE_Q=[
+  {id:"s1",no:1004,cust:"Dana Whitfield",cphone:"(555) 018-7734",caddr:"42 Birch Lane",job:"Kitchen and hallway repairs",date:t0,valid:30,status:"Draft",notes:"Customer is supplying the new faucet.",items:[{d:"Labour",q:6,u:"hr",p:65},{d:"Drywall patch, up to 1 sq ft",q:3,u:"ea",p:85},{d:"Replace kitchen faucet",q:1,u:"job",p:140},{d:"Materials, at cost",q:1,u:"lot",p:62.4}]},
+  {id:"s2",no:1003,cust:"Marcus Bell",cphone:"(555) 011-4402",caddr:"9 Quarry Road",job:"Fence repair, 3 panels",date:t0,valid:30,status:"Sent",notes:"",items:[{d:"Labour",q:5,u:"hr",p:65},{d:"Fence panels",q:3,u:"ea",p:74}]},
+  {id:"s3",no:1002,cust:"Priya Natarajan",cphone:"",caddr:"115 Elm Street",job:"Hang 4 doors",date:t0,valid:30,status:"Accepted",notes:"",items:[{d:"Hang interior door",q:4,u:"ea",p:120},{d:"Hardware",q:1,u:"lot",p:58}]},
+  {id:"s4",no:1001,cust:"Tom Reyes",cphone:"",caddr:"7 Harbor View",job:"Deck stain",date:t0,valid:30,status:"Declined",notes:"",items:[{d:"Clean and stain deck",q:320,u:"sq ft",p:2.2}]}
+];
+
+let P={...SAMPLE_P},profSaved=false,Q=[],cur=null,isSample=true;
+let db=null,uid=null,mode='none',dls=null;
+
+/* ---------- storage ---------- */
+const LS='handyquote.v1';
+const lsAll=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return {}}};
+const lsPut=(k,v)=>{try{const a=lsAll();if(v===null)delete a[k];else a[k]=v;localStorage.setItem(LS,JSON.stringify(a))}catch(e){}};
+async function put(k,v){
+  if(mode==='db'){try{await db.collection('data/users/'+uid).doc(k).set(v);return true}catch(e){toast('Could not save. Try again.');return false}}
+  if(mode==='local'){lsPut(k,v);return true}
+  toast('Still connecting to storage. Try again in a moment.');return false;
+}
+async function remove(k){
+  if(mode==='db'){try{await db.collection('data/users/'+uid).doc(k).delete()}catch(e){toast('Could not delete.')}}
+  else if(mode==='local')lsPut(k,null);
+}
+function ingest(entries){
+  const qs=[];
+  for(const [k,v] of entries){
+    if(!v||typeof v!=='object')continue;
+    if(k==='profile'){P={...SAMPLE_P,...v};profSaved=true}
+    else if(k.startsWith('q-')&&Array.isArray(v.items))qs.push(v);
+  }
+  Q=qs.sort((a,b)=>b.no-a.no);
+}
+function useLocal(msg){
+  mode='local';
+  ingest(Object.entries(lsAll()));
+  $('storenote').textContent=msg;
+  afterLoad();
+}
+async function initStore(){
+  const use=window.claude&&window.claude.use;
+  if(!use)return useLocal('Saved in this browser only.');
+  let timer;
+  try{
+    const res=await Promise.race([
+      (async()=>{
+        const [d,u]=await Promise.all([use('db'),use('user')]);
+        if(!d||!u)return null;
+        const id=await u.id();
+        const snap=await d.collection('data/users/'+id).get();
+        return {d,id,snap};
+      })(),
+      new Promise(r=>{timer=setTimeout(()=>r('timeout'),10000)})
+    ]);
+    clearTimeout(timer);
+    if(!res||res==='timeout')return useLocal('Couldn’t reach your account storage, so quotes are saved in this browser only.');
+    db=res.d;uid=res.id;mode='db';
+    ingest(res.snap.docs.map(s=>[s.id,s.data()]));
+    $('storenote').textContent='Quotes are saved privately to your account.';
+    afterLoad();
+  }catch(e){clearTimeout(timer);useLocal('Couldn’t reach your account storage, so quotes are saved in this browser only.')}
+  try{dls=await use('downloads');if(dls)$('dl').hidden=false}catch(e){}
+}
+function afterLoad(){
+  if(Q.length&&isSample&&!dirty){openQuote(Q[0])}
+  else if(!Q.length&&isSample&&profSaved&&!dirty){blankQuote()}
+  render();
+}
+
+/* ---------- money ---------- */
+const money=v=>{const n=Math.round(num(v)*100)/100;return (n<0?'-':'')+(P.cur||'$')+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})};
+function totals(q){
+  const sub=q.items.reduce((s,i)=>s+num(i.q)*num(i.p),0);
+  const tax=sub*num(P.tax)/100,total=sub+tax;
+  return {sub,tax,total,dep:total*num(P.dep)/100};
+}
+const nextNo=()=>Math.max(1000,...Q.map(q=>q.no||0))+1;
+
+/* ---------- editor ---------- */
+let dirty=false;
+function fill(q){
+  cur=JSON.parse(JSON.stringify(q));
+  for(const k of ['cust','cphone','caddr','job','notes'])$(k).value=cur[k]||'';
+  $('qdate').value=cur.date||today();$('valid').value=cur.valid||30;
+  drawItems();renderSheet();
+}
+function openQuote(q,sample){isSample=!!sample;dirty=false;fill(q);$('qtitle').textContent=sample?'Quote for a customer':'Quote #'+q.no}
+function blankQuote(){
+  isSample=false;dirty=false;
+  fill({id:uid8(),no:nextNo(),cust:'',cphone:'',caddr:'',job:'',date:today(),valid:30,status:'Draft',notes:P.terms||'',items:[{d:'',q:1,u:'hr',p:''}],isNew:true});
+  $('qtitle').textContent='New quote #'+cur.no;
+}
+function drawItems(){
+  $('items').innerHTML=cur.items.map((it,i)=>`<div class="it" data-i="${i}">
+    <input class="d" data-k="d" aria-label="Description" placeholder="Description" value="${esc(it.d)}">
+    <input data-k="q" aria-label="Quantity" inputmode="decimal" value="${esc(it.q)}">
+    <input data-k="u" aria-label="Unit" value="${esc(it.u)}">
+    <input data-k="p" aria-label="Price each" inputmode="decimal" value="${esc(it.p)}">
+    <span class="lt">${money(num(it.q)*num(it.p))}</span>
+    <button type="button" class="x" data-rm="${i}" aria-label="Remove item">×</button></div>`).join('');
+}
+$('items').addEventListener('input',e=>{
+  const row=e.target.closest('.it');if(!row)return;
+  const it=cur.items[+row.dataset.i];it[e.target.dataset.k]=e.target.value;
+  row.querySelector('.lt').textContent=money(num(it.q)*num(it.p));
+  touched();
+});
+$('items').addEventListener('click',e=>{
+  const b=e.target.closest('[data-rm]');if(!b)return;
+  cur.items.splice(+b.dataset.rm,1);if(!cur.items.length)cur.items.push({d:'',q:1,u:'',p:''});
+  drawItems();touched();
+});
+$('additem').onclick=()=>{cur.items.push({d:'',q:1,u:'',p:''});drawItems();touched();$('items').lastElementChild.querySelector('input').focus()};
+$('presets').addEventListener('click',e=>{
+  const b=e.target.closest('[data-p]');if(!b)return;
+  const [d,q,u,p]=(TRADES[P.trade]||TRADES.Other)[+b.dataset.p];
+  const blank=cur.items.findIndex(i=>!i.d&&!num(i.p));
+  if(blank>=0)cur.items[blank]={d,q,u,p};else cur.items.push({d,q,u,p});
+  drawItems();touched();
+});
+for(const k of ['cust','cphone','caddr','job','notes','qdate','valid'])$(k).addEventListener('input',()=>{
+  cur[k==='qdate'?'date':k]=k==='valid'?num($(k).value):$(k).value;touched();
+});
+function touched(){
+  dirty=true;
+  if(isSample){isSample=false;cur.id=uid8();cur.no=nextNo();cur.isNew=true;cur.status='Draft';$('qtitle').textContent='New quote #'+cur.no}
+  renderSheet();
+}
+
+/* ---------- the sheet ---------- */
+function sheetHTML(q){
+  const t=totals(q),d=parseD(q.date),until=new Date(d);until.setDate(until.getDate()+(num(q.valid)||30));
+  const rows=q.items.filter(i=>i.d||num(i.p)).map(i=>`<tr><td>${esc(i.d)}</td><td class="n">${esc(i.q)} ${esc(i.u)}</td><td class="n">${money(i.p)}</td><td class="n">${money(num(i.q)*num(i.p))}</td></tr>`).join('')||'<tr><td colspan="4" style="color:#8a8a82">No items yet</td></tr>';
+  const contact=[P.phone,P.email].filter(Boolean).map(esc).join(' · ');
+  return `<article class="sheet">
+    ${q.status&&q.status!=='Draft'?`<div class="stamp ${esc(q.status)}">${esc(q.status)}</div>`:''}
+    <div class="sh-top"><div><div class="sh-biz">${esc(P.biz)}</div><div class="sh-sub">${contact}</div><div class="sh-sub">${esc(P.addr)}${P.lic?' · Lic. '+esc(P.lic):''}</div></div>
+    <div class="sh-q"><b>Quote</b><span class="sh-sub">#${esc(q.no)}</span></div></div>
+    <div class="sh-meta"><div><h4>Prepared for</h4><strong>${esc(q.cust)||'Customer name'}</strong><br>${esc(q.caddr)}${q.cphone?'<br>'+esc(q.cphone):''}</div>
+    <div><h4>Date</h4>${fmtD(d)}<h4 style="margin-top:6px">Valid until</h4>${fmtD(until)}</div></div>
+    ${q.job?`<p class="sh-job">${esc(q.job)}</p>`:''}
+    <table class="sh-t"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Each</th><th class="n">Amount</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="sh-sum"><div><span>Subtotal</span><span>${money(t.sub)}</span></div>
+    ${num(P.tax)?`<div><span>Tax ${esc(num(P.tax))}%</span><span>${money(t.tax)}</span></div>`:''}
+    <div class="tot"><span>Total</span><span>${money(t.total)}</span></div>
+    ${num(P.dep)?`<div class="dep"><span>Deposit to start (${esc(num(P.dep))}%)</span><span>${money(t.dep)}</span></div>`:''}</div>
+    ${q.notes?`<div class="sh-notes">${esc(q.notes)}</div>`:''}
+    <div class="sh-sign"><div>Accepted by (customer)</div><div>Date</div></div>
+    <div class="sh-foot">Quote made with <b>Handy Quote</b>. Free quotes for trades.</div>
+  </article>`;
+}
+function renderSheet(){
+  $('sheet').innerHTML=sheetHTML(cur);
+  $('tbtotal').textContent=money(totals(cur).total);
+  $('samplenote').hidden=!isSample;
+  $('bizbanner').hidden=profSaved;
+}
+function quoteText(q){
+  const t=totals(q);
+  const lines=q.items.filter(i=>i.d||num(i.p)).map(i=>`- ${i.d}: ${i.q} ${i.u} x ${money(i.p)} = ${money(num(i.q)*num(i.p))}`);
+  return [`Quote #${q.no} from ${P.biz}`,q.cust?`For: ${q.cust}`:'',q.job?`Job: ${q.job}`:'','',...lines,'',`Subtotal: ${money(t.sub)}`,num(P.tax)?`Tax (${num(P.tax)}%): ${money(t.tax)}`:'',`TOTAL: ${money(t.total)}`,num(P.dep)?`Deposit to start: ${money(t.dep)}`:'',q.notes?'\n'+q.notes:'',`\n${P.biz} ${[P.phone,P.email].filter(Boolean).join(' / ')}`,'Made with Handy Quote'].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n');
+}
+
+/* ---------- actions ---------- */
+async function saveCur(){
+  if(isSample){toast('Change something first: this is the sample quote.');return}
+  const q={...cur,saved:Date.now()};delete q.isNew;
+  if(await put('q-'+q.id,q)){
+    const i=Q.findIndex(x=>x.id===q.id);if(i>=0)Q[i]=q;else Q.unshift(q);
+    Q.sort((a,b)=>b.no-a.no);cur.isNew=false;dirty=false;
+    $('qtitle').textContent='Quote #'+q.no;toast('Quote #'+q.no+' saved');render();
+  }
+}
+$('save').onclick=saveCur;
+$('newq').onclick=()=>{blankQuote();$('cust').focus()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(quoteText(cur));toast('Copied. Paste it into a text or email.')}catch(e){toast('Copy was blocked by the browser.')}};
+$('dl').onclick=async()=>{
+  if(!dls)return;
+  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quote ${esc(cur.no)} - ${esc(P.biz)}</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet"><style>${$('sheetcss').textContent}${[...$('mainss').sheet.cssRules].filter(r=>r.selectorText&&/\.(sheet|sh-|stamp)/.test(r.selectorText)).map(r=>r.cssText).join('')}</style></head><body>${sheetHTML(cur)}</body></html>`;
+  try{await dls.save({filename:`quote-${cur.no}.html`,data:new Blob([html],{type:'text/html'})});}catch(e){toast('Download was cancelled.')}
+};
+$('seesheet').onclick=()=>$('yard').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+
+/* ---------- quotes list ---------- */
+const STATUSES=['Draft','Sent','Accepted','Declined'];
+function renderList(){
+  const list=Q.length?Q:SAMPLE_Q,sample=!Q.length;
+  const now=new Date(),won=list.filter(q=>q.status==='Accepted'&&parseD(q.date).getMonth()===now.getMonth()&&parseD(q.date).getFullYear()===now.getFullYear());
+  const open=list.filter(q=>q.status==='Sent'),dec=list.filter(q=>q.status==='Declined').length,acc=list.filter(q=>q.status==='Accepted').length;
+  const sum=a=>a.reduce((s,q)=>s+totals(q).total,0);
+  $('stats').innerHTML=`<div class="stat"><b>${money(sum(won))}</b><span>Won this month, ${won.length} job${won.length===1?'':'s'}</span></div>
+    <div class="stat"><b>${money(sum(open))}</b><span>Waiting on ${open.length} customer${open.length===1?'':'s'}</span></div>
+    <div class="stat"><b>${acc+dec?Math.round(acc/(acc+dec)*100)+'%':'–'}</b><span>Win rate, accepted vs declined</span></div>`;
+  $('list').innerHTML=`${sample?'<p class="note">These are sample quotes. Your saved quotes replace them.</p>':''}
+  <div class="scroll"><table class="list stack"><thead><tr><th>No.</th><th>Customer and job</th><th>Date</th><th class="n">Total</th><th>Status</th><th></th></tr></thead><tbody>
+  ${list.map(q=>`<tr data-id="${esc(q.id)}"><td>#${esc(q.no)}</td><td><div><strong>${esc(q.cust)||'No name'}</strong>${sample?'<span class="tag">sample</span>':''}<br><span class="note">${esc(q.job)}</span></div></td><td style="white-space:nowrap">${fmtD(parseD(q.date))}</td><td class="n"><strong>${money(totals(q).total)}</strong></td>
+  <td><select data-st aria-label="Status of quote ${esc(q.no)}" ${sample?'disabled':''}>${STATUSES.map(s=>`<option${s===q.status?' selected':''}>${s}</option>`).join('')}</select></td>
+  <td><div class="row"><button type="button" data-open>Open</button>${sample?'':'<button type="button" data-dup>Copy as new</button><button type="button" data-del>Delete</button>'}</div></td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+$('list').addEventListener('click',async e=>{
+  const tr=e.target.closest('tr[data-id]');if(!tr)return;
+  const sample=!Q.length,q=(sample?SAMPLE_Q:Q).find(x=>x.id===tr.dataset.id);if(!q)return;
+  if(e.target.closest('[data-open]')){openQuote(q,sample);location.hash='quote'}
+  else if(e.target.closest('[data-dup]')){openQuote({...JSON.parse(JSON.stringify(q)),id:uid8(),no:nextNo(),status:'Draft',date:today(),isNew:true});$('qtitle').textContent='New quote #'+cur.no;location.hash='quote'}
+  else if(e.target.closest('[data-del]')){
+    const b=e.target.closest('[data-del]');
+    if(b.dataset.armed){await remove('q-'+q.id);Q=Q.filter(x=>x.id!==q.id);if(cur&&cur.id===q.id)blankQuote();toast('Quote #'+q.no+' deleted');render()}
+    else{b.dataset.armed=1;b.textContent='Confirm delete';b.classList.add('go');setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Delete';b.classList.remove('go')}},4000)}
+  }
+});
+$('list').addEventListener('change',async e=>{
+  const s=e.target.closest('[data-st]');if(!s)return;
+  const q=Q.find(x=>x.id===s.closest('tr').dataset.id);if(!q)return;
+  const old=q.status;q.status=s.value;
+  if(!(await put('q-'+q.id,q))){q.status=old;s.value=old}
+  else{if(cur&&cur.id===q.id){cur.status=q.status;renderSheet()}renderList()}
+});
+
+/* ---------- business ---------- */
+const BF=['biz','trade','owner','phone','email','addr','cur','tax','dep','lic','terms'];
+$('b-trade').innerHTML=Object.keys(TRADES).map(t=>`<option>${t}</option>`).join('');
+function fillBiz(){for(const k of BF)$('b-'+k).value=P[k]??''}
+$('bizform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const np={};for(const k of BF)np[k]=['tax','dep'].includes(k)?num($('b-'+k).value):$('b-'+k).value.trim();
+  if(!np.cur)np.cur='$';
+  const was=P;P={...SAMPLE_P,...np};
+  if(await put('profile',P)){profSaved=true;toast('Business details saved');if(isSample)blankQuote();render();location.hash='quote'}
+  else P=was;
+});
+
+function renderPresets(){
+  $('presets').innerHTML=(TRADES[P.trade]||TRADES.Other).map((p,i)=>`<button type="button" class="chip" data-p="${i}">+ ${esc(p[0])}</button>`).join('');
+}
+function render(){renderPresets();if(cur){drawItems();renderSheet()}renderList();fillBiz()}
+
+/* ---------- toast + routing ---------- */
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function route(){
+  const v=['quote','quotes','business'].includes(location.hash.slice(1))?location.hash.slice(1):'quote';
+  for(const n of ['quote','quotes','business']){$('v-'+n).classList.toggle('on',n===v);$('nav-'+n).toggleAttribute('aria-current',n===v);if(n===v)$('nav-'+n).setAttribute('aria-current','page')}
+  if(v==='quotes')renderList();
+  if(v==='business')fillBiz();
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+openQuote(SAMPLE_Q[0],true);
+render();route();
+initStore();
+}
+</script>
+</body></html>

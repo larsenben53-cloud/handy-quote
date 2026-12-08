@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handy Quote: job quotes for trades</title>
+<meta name="description" content="Make professional job quotes in minutes. Built for handymen, painters, cleaners, landscapers, plumbers and electricians. $1, once.">
+<meta property="og:title" content="Handy Quote: job quotes for trades">
+<meta property="og:description" content="Make a professional quote in minutes, from your phone. $1, once. No subscription.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE plain-spoken, sturdy, for people who work with their hands
+   IDEA the tear-off quote pad, handed over on a safety-yellow clipboard
+   PICTURE a finished quote sheet, large, on the yellow field
+   COLOUR white, charcoal, safety yellow field, work-orange for the buy button
+   TYPE Archivo 800 + Archivo
+   LAYOUT laptop: headline and price left, sheet right on yellow; phone: headline, sheet, price */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131312);--ink:light-dark(#1b1b19,#f0efe9);--mut:light-dark(#5b5b55,#a8a79f);--line:light-dark(#d9d9d2,#33332f);--panel:light-dark(#f4f4f0,#1c1c1a);--yel:light-dark(#ffcd29,#2b2408);--acc:light-dark(#d9480f,#ff7a45);--accink:light-dark(#ffffff,#1a0d05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5vw,56px);text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,38px);text-wrap:balance;margin-bottom:16px}
+h3{font-size:20px;margin-bottom:6px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.top{border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.mark{width:34px;height:34px;background:#ffcd29;color:#1b1b19;display:grid;place-items:center;border:2px solid #1b1b19;font-size:14px;transform:rotate(-4deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:6px;border:2px solid var(--ink);font-weight:800;text-decoration:none;font-size:17px}
+.btn:hover{background:var(--panel)}
+.btn.go{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.btn.go:hover{filter:brightness(1.08)}
+.btn.sm{min-height:44px;padding:8px 16px;font-size:15px}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pitch{padding:clamp(32px,5vw,72px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+@media(min-width:900px){.pitch{padding-left:max(4vw,calc((100vw - 1240px)/2 + 4vw))}}
+.pitch p{margin:0;max-width:46ch;color:var(--mut);font-size:19px}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price b{font-size:clamp(56px,7vw,80px);line-height:.9;letter-spacing:-.03em}
+.price span{color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.yard{background:var(--yel);padding:clamp(28px,4vw,56px) max(4vw,16px);display:grid;place-items:center}
+.sheet{background:#fff;color:#1b1b19;width:min(100%,520px);padding:26px clamp(16px,4vw,34px) 22px;box-shadow:8px 10px 0 #1b1b1922;position:relative;font:14px/1.45 Archivo,system-ui,sans-serif;transform:rotate(1.2deg)}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:radial-gradient(circle at 6px 8px,transparent 5px,#fff 5.5px) 0 0/12px 8px repeat-x}
+.sh-top{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid #1b1b19;padding-bottom:12px}
+.sh-biz{font-weight:800;font-size:19px;line-height:1.1}
+.sh-sub{color:#55554f;font-size:12.5px}
+.sh-q{text-align:right}.sh-q b{display:block;font-size:26px;line-height:1}
+.sh-t{width:100%;border-collapse:collapse;margin-top:14px}
+.sh-t th{text-align:left;font-weight:500;color:#6a6a63;font-size:12px;border-bottom:1.5px solid #1b1b19;padding:5px 3px}
+.sh-t td{padding:7px 3px;border-bottom:1px solid #e2e2dc}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sh-sum{margin-left:auto;width:min(100%,240px);margin-top:10px}
+.sh-sum div{display:flex;justify-content:space-between;padding:2px 0}
+.sh-sum .tot{border-top:3px solid #1b1b19;margin-top:5px;padding-top:7px;font-weight:800;font-size:19px}
+.sh-sum .dep{background:#ffcd29;padding:5px 8px;margin-top:5px;font-weight:700}
+.stamp{position:absolute;left:26px;bottom:58px;transform:rotate(-12deg);border:3px solid #1f7a3a;color:#1f7a3a;padding:2px 10px;font-weight:800;font-size:17px;border-radius:4px}
+.sample{font-size:13px;color:light-dark(#3d3300,#d9cfa3);margin-top:16px}
+.band{padding-block:clamp(40px,6vw,80px)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:28px}
+.feat p,.steps p{margin:0;color:var(--mut)}
+.feat div{border-top:3px solid var(--ink);padding-top:14px}
+.dark{background:var(--ink);color:var(--bg)}
+.dark p{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:28px;counter-reset:s}
+.steps div{counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;background:#ffcd29;color:#1b1b19;font-weight:800;font-size:20px;margin-bottom:12px;border:2px solid #1b1b19}
+.trades{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.trades span{border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500}
+.faq{max-width:760px}
+details{border-bottom:1.5px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+details p{margin:8px 0 0;color:var(--mut)}
+.close{background:var(--yel);text-align:center}
+.close .wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+footer{padding:24px 0;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><span class="mark">HQ</span>Handy Quote</a>
+  <a class="btn sm" href="/app.html">Open the app</a>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="pitch">
+    <h1>Send a proper quote before you leave the driveway</h1>
+    <p>Handy Quote turns your prices into a clean, professional quote in a couple of minutes, right from your phone. Text it, email it or print it.</p>
+    <div class="price"><b>$1</b><span>once. No subscription, no monthly fee.</span></div>
+    <div class="cta"><a class="btn go" href="/app.html">Try it free</a><a class="btn" href="#how">How it works</a></div>
+  </div>
+  <div class="yard">
+    <article class="sheet" aria-label="Example quote">
+      <div class="stamp">Accepted</div>
+      <div class="sh-top"><div><div class="sh-biz">Ridgeline Home Repairs</div><div class="sh-sub">(555) 014-2290</div><div class="sh-sub">Serving Maple County</div></div><div class="sh-q"><b>Quote</b><span class="sh-sub">#1004</span></div></div>
+      <table class="sh-t"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Amount</th></tr></thead><tbody>
+        <tr><td>Labour</td><td class="n">6 hr</td><td class="n">$390.00</td></tr>
+        <tr><td>Drywall patch</td><td class="n">3 ea</td><td class="n">$255.00</td></tr>
+        <tr><td>Replace kitchen faucet</td><td class="n">1 job</td><td class="n">$140.00</td></tr>
+        <tr><td>Materials, at cost</td><td class="n">1 lot</td><td class="n">$62.40</td></tr>
+      </tbody></table>
+      <div class="sh-sum"><div><span>Subtotal</span><span>$847.40</span></div><div><span>Tax 6%</span><span>$50.84</span></div><div class="tot"><span>Total</span><span>$898.24</span></div><div class="dep"><span>Deposit (25%)</span><span>$224.56</span></div></div>
+    </article>
+    <div class="sample">Example quote</div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>Everything a small trades business needs to quote, and nothing else</h2>
+  <div class="feat">
+    <div><h3>Quick-add your usual items</h3><p>Labour, call-out fees and common jobs for your trade are one tap away. Set your own prices once.</p></div>
+    <div><h3>Tax and deposit done for you</h3><p>Totals, sales tax and the deposit to start are worked out as you type. No calculator.</p></div>
+    <div><h3>Send it how your customer likes</h3><p>Copy it into a text, email it, print it or save it as a PDF, with a signature line for the customer.</p></div>
+    <div><h3>Know which jobs you won</h3><p>Mark quotes sent, accepted or declined. See money won this month and what's still waiting.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div><h3>Try it free</h3><p>Open the app and build a quote. No sign-up needed to look around.</p></div>
+    <div><h3>Unlock for $1</h3><p>Sign in with your email and pay $1 once, through Stripe. It's yours to keep.</p></div>
+    <div><h3>Quote every job</h3><p>Save unlimited quotes to your account and send them from any phone or computer.</p></div>
+  </div>
+  <div class="trades"><span>Handymen</span><span>Painters</span><span>Cleaners</span><span>Landscapers</span><span>Plumbers</span><span>Electricians</span></div>
+</div></section>
+
+<section class="band"><div class="wrap faq">
+  <h2>Questions</h2>
+  <details><summary>Is it really $1 forever?</summary><p>Yes. One payment unlocks the app for your account. There's no subscription, and the app doesn't charge you again.</p></details>
+  <details><summary>Do I need to install anything?</summary><p>No. It runs in the web browser on your phone or computer. You can add it to your home screen like an app.</p></details>
+  <details><summary>Who can see my quotes?</summary><p>Only you. Quotes are saved privately to your account. Your customers see only the quotes you send them.</p></details>
+  <details><summary>Can I use my own prices and business details?</summary><p>Yes. Your business name, phone, tax rate, deposit and terms go on every quote, and every item price is yours to set.</p></details>
+  <details><summary>What if it isn't right for me?</summary><p>Contact us within 30 days and we'll refund your dollar. See the <a href="/legal.html">terms</a>.</p></details>
+</div></section>
+
+<section class="band close"><div class="wrap">
+  <h2>Your next quote, done in two minutes</h2>
+  <a class="btn go" href="/app.html">Try it free</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Handy Quote</span>
+  <span><a href="/legal.html">Terms, privacy and refunds</a><span id="contact"></span></span>
+</div></footer>
+<script>
+{
+fetch('/api/config').then(r=>r.json()).then(c=>{if(c&&c.contactEmail){const s=document.getElementById('contact');s.textContent=' · Contact: '+c.contactEmail}}).catch(()=>{});
+}
+</script>
+</body></html>
